@@ -7,6 +7,7 @@ import { DuplicatePanel } from '../cards/DuplicatePanel'
 import { Preview } from '../cards/Preview'
 import { BottomSheet } from '../components/BottomSheet'
 import { FolderPicker } from '../components/FolderPicker'
+import { KeyHints } from '../components/KeyHints'
 import { PairButton } from '../components/PairDialog'
 import { ToastHost } from '../components/Toast'
 import { WatchBadge } from '../components/WatchBadge'
@@ -209,6 +210,8 @@ export function Sort({
           </aside>
         )}
       </div>
+
+      {!mobile && card && <KeyHints hasChoices={Object.keys(card.keys ?? {}).length > 0} onPicker={openPicker} />}
 
       {mobile && drawer && (
         <BottomSheet label={trees[drawer].label} title={trees[drawer].title} onClose={() => setDrawer(null)} className="h-[70dvh]">

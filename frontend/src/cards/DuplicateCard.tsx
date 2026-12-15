@@ -26,7 +26,7 @@ export function DuplicateCard({ card }: { card: Card }) {
   const { file, duplicate: dup } = card
   if (!dup) return null
   return (
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3 md:justify-center md:gap-4">
       <div className="flex items-center justify-between gap-2">
         <span
           data-testid="kind-chip"
@@ -37,7 +37,7 @@ export function DuplicateCard({ card }: { card: Card }) {
         </span>
         <RelationChip dup={dup} />
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-2 gap-2">
+      <div className="grid min-h-0 flex-1 grid-cols-2 gap-2 md:flex-none md:gap-4">
         <Side title="This file" name={file.name} previewKey="this" preview={<Preview fileId={file.id} ext={file.ext} />} meta={`${formatSize(file.size)} · ${formatDate(file.mtime)}`} />
         <Side
           title={`Other (${dup.other_side})`}
@@ -56,8 +56,8 @@ function Side({ title, name, meta, preview, previewKey }: { title: string; name:
   return (
     <div data-testid={`dup-side-${previewKey}`} className="flex min-h-0 min-w-0 flex-col gap-1">
       <p className="text-[10px] font-semibold uppercase tracking-wide text-stone-400">{title}</p>
-      <div className="min-h-0 flex-1">{preview}</div>
-      <p className="truncate text-center text-sm font-medium" title={name}>
+      <div className="min-h-0 flex-1 md:h-[min(26rem,50vh)] md:flex-none">{preview}</div>
+      <p className="line-clamp-2 break-words text-center text-sm font-medium" title={name}>
         {name}
       </p>
       <p className="text-center text-xs text-stone-500 dark:text-stone-400">{meta}</p>

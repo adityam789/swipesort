@@ -40,7 +40,7 @@ make setup && make run            # macOS / Linux  → http://127.0.0.1:8765
 .\scripts\swipesort.ps1 setup; .\scripts\swipesort.ps1 run   # Windows
 ```
 
-`make help` lists every task: `lan` (phone), `watch`, `agent` (start at login), `llm`, `test`, and more.
+`make help` lists every task: `lan` (phone), `watch`, `agent` (start at login), `llm`, `vision` (understand images), `test`, and more.
 The **[user guide](docs/user-guide.md)** covers installation per OS, controls, phone pairing, watch mode, setups for different machines, all settings, and troubleshooting.
 
 ## How it works

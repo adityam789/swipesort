@@ -9,6 +9,12 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - `Makefile` (macOS / Linux) and `scripts/swipesort.ps1` (Windows): one-command setup, run, phone, watch, agent and LLM tasks.
 - [User guide](docs/user-guide.md) and [roadmap](docs/ROADMAP.md).
+- `make vision`: optional vision model (moondream) so images are sorted by what they show. Images indexed earlier are captioned and re-embedded on the next session; `make doctor` reports whether it is installed.
+- Desktop key-hint bar under the card (arrows, 1 2 3, N, Space, Tab, Z); N is clickable.
+
+### Fixed
+- Long folder names overflowed the edge buttons.
+- Duplicate cards were too narrow on desktop; filenames now wrap instead of truncating.
 
 ### Removed
 - Internal planning files (the build spec and agent instructions) from the repository.

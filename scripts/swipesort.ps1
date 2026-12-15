@@ -26,6 +26,7 @@ $tasks = [ordered]@{
   pair           = "Show a pairing QR for a running 'lan'"
   llm            = "Download the LLM (default qwen2.5:7b-instruct)"
   "llm-eco"      = "Download the small LLM for low-RAM / CPU-only machines"
+  vision         = "Download the vision model so images are sorted by what they show"
   agent          = "Start SwipeSort (watch mode) at login"
   "agent-remove" = "Stop starting at login"
   "agent-status" = "Is the login agent installed?"
@@ -56,6 +57,7 @@ switch ($Task) {
   "pair"          { In backend { uv run swipesort pair --port $Port } }
   "llm"           { ollama pull $Model }
   "llm-eco"       { ollama pull qwen2.5:3b-instruct }
+  "vision"        { ollama pull moondream }
   "agent"         { In backend { uv run swipesort agent install } }
   "agent-remove"  { In backend { uv run swipesort agent uninstall } }
   "agent-status"  { In backend { uv run swipesort agent status } }

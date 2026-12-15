@@ -94,7 +94,7 @@ Each run pools inbox-tier READY files plus files already sitting in `_Inbox` fol
 
 ![data model](diagrams/lld-data-model.svg)
 
-- **Caches** (`Extraction`, `Features`, `Embedding`) are keyed by content hash or by (key, model). They survive across sessions.
+- **Caches** (`Extraction`, `Features`, `Embedding`) are keyed by content hash or by (key, model). They survive across sessions. One exception: an image whose cached digest has no `caption:` line is captioned again when a vision model becomes available, and its embedding row is deleted so it is re-embedded.
 - **Schema changes.** A schema mismatch moves the old DB aside as `.v<N>.bak`; it is never deleted.
 
 ## 6. Executor, journal & undo

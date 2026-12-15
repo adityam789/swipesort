@@ -3,11 +3,12 @@
 
 UV    ?= $(shell command -v uv 2>/dev/null || echo $(HOME)/.local/bin/uv)
 MODEL ?= qwen2.5:7b-instruct
+VLM   ?= moondream
 PORT  ?= 8765
 SERVE  = cd backend && $(UV) run swipesort serve --port $(PORT)
 
 .DEFAULT_GOAL := help
-.PHONY: help doctor setup ui run lan watch pair llm llm-eco agent agent-remove agent-status \
+.PHONY: help doctor setup ui run lan watch pair llm llm-eco vision agent agent-remove agent-status \
         test lint dev clean
 
 help: ## List tasks
@@ -18,6 +19,7 @@ doctor: ## Check prerequisites
 	@command -v node >/dev/null 2>&1 || { echo "missing: node 20+  -> https://nodejs.org (or: brew install node)"; exit 1; }
 	@node -e 'process.exit(+process.versions.node.split(".")[0] >= 20 ? 0 : 1)' || { echo "node 20+ required"; exit 1; }
 	@command -v ollama >/dev/null 2>&1 && echo "ok: ollama (LLM features on)" || echo "optional: ollama not found (LLM features off)"
+	@command -v ollama >/dev/null 2>&1 && { ollama list 2>/dev/null | grep -q "^$(VLM)" && echo "ok: $(VLM) (image understanding on)" || echo "optional: $(VLM) not pulled (images sorted by filename only)  -> make vision"; } || true
 	@echo "ok: uv, node"
 
 setup: doctor ## Install dependencies and build the UI
@@ -44,6 +46,9 @@ llm: ## Download the LLM (default qwen2.5:7b-instruct)
 
 llm-eco: ## Download the small LLM for low-RAM / CPU-only machines
 	ollama pull qwen2.5:3b-instruct
+
+vision: ## Download the vision model so images are sorted by what they show (default moondream)
+	ollama pull $(VLM)
 
 agent: ## Start SwipeSort (watch mode) at login
 	cd backend && $(UV) run swipesort agent install
