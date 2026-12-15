@@ -72,7 +72,7 @@ export function CardView({ card, aimed = null, bind, x, y, rotate, onEdgeClick, 
         {!docked && hotkey(edge) && (
           <kbd className="mr-1 rounded bg-stone-200 px-1 font-mono text-[10px] dark:bg-stone-700">{hotkey(edge)}</kbd>
         )}
-        <span className={docked ? 'line-clamp-2 break-words' : ''}>{edge.label}</span>
+        <span className={docked ? 'line-clamp-2 [overflow-wrap:anywhere]' : '[overflow-wrap:anywhere]'}>{edge.label}</span>
       </button>
     )
   }
@@ -106,7 +106,10 @@ export function CardView({ card, aimed = null, bind, x, y, rotate, onEdgeClick, 
     )
   }
   return (
-    <div className="relative mx-auto h-full w-full max-w-xl px-14 py-12 md:px-36" style={{ perspective: 1000 }}>
+    <div
+      className={`relative mx-auto h-full w-full px-14 py-12 md:px-36 ${card.kind === 'duplicate' ? 'max-w-4xl' : 'max-w-xl'}`}
+      style={{ perspective: 1000 }}
+    >
       {ORDER.map((dir) => edgeButton(dir, false))}
       {cardEl}
     </div>

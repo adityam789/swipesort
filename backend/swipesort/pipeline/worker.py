@@ -20,10 +20,11 @@ from pathlib import Path
 import numpy as np
 from sqlalchemy.engine import Engine
 from sqlmodel import Session as DB
-from sqlmodel import col, select
+from sqlmodel import col, delete, select
 
 from swipesort.config import Settings
 from swipesort.db.models import (
+    Embedding,
     Extraction,
     Features,
     File,
@@ -509,13 +510,32 @@ class SessionPipeline:
 
         # 3. digest (+ OCR / caption for images), cached by content hash
         digests: dict[str, str] = {}
+        vlm_down = False
         for path, rel, ext, key in jobs:
             hk = hashes.get(key)
             if hk is None:
                 continue
             cached = db.get(Extraction, hk)
             if cached is not None and hk not in results:
-                digests[key] = cached.digest_text
+                digest = cached.digest_text
+                # An image indexed before a vision model was installed has no caption:
+                # caption it now, and drop its stale embedding so it is re-embedded.
+                if (cached.mime.startswith("image/") and "\ncaption: " not in digest
+                        and not vlm_down):
+                    try:
+                        cap = " ".join(self.provider.caption(path).split())[:400]
+                    except ModelUnavailable:
+                        vlm_down = True
+                        cap = ""
+                    except OSError:
+                        cap = ""
+                    if cap:
+                        digest = f"{digest}\ncaption: {cap}"
+                        cached.digest_text = digest
+                        db.add(cached)
+                        db.exec(delete(Embedding).where(col(Embedding.key) == hk))
+                        db.commit()
+                digests[key] = digest
                 continue
             maybe = results.get(hk)
             if maybe is None:

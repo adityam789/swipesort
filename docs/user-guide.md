@@ -30,6 +30,14 @@ If PowerShell blocks the script, run `powershell -ExecutionPolicy Bypass -File s
 make llm          # qwen2.5 7B, 4.7 GB  (8 GB RAM or no GPU: make llm-eco, 1.9 GB)
 ```
 
+**Optional: the vision model.** Without it, an image is sorted by its filename alone (a `WhatsApp Image …` has almost nothing to go on). With it, each image is described in a sentence and that description is used for sorting. It also needs Ollama.
+
+```bash
+make vision       # moondream, about 1.7 GB
+```
+
+Images you have already indexed are described the next time you start a session; there is nothing to rebuild.
+
 On Windows, every task is `.\scripts\swipesort.ps1 <task>` instead of `make <task>`. `help` lists them all.
 
 ## 2. Start
@@ -60,6 +68,8 @@ Each card is one file (or one group of files). Fling it toward a labelled edge: 
 | **Duplicate** | Keep both | Keep this, trash the other | Details | Trash this one |
 | **Batch** (N alike) | Move all N | Show each file separately | Reject all | Trash all |
 | **New folder** | Create folder and move the files | Send them to the inbox | Dismiss | |
+
+On a computer, a hint bar under the card lists these keys; the **N** entry is also a button. It is hidden on phones, where you swipe or tap the edge labels.
 
 | Key | Action |
 |---|---|
@@ -105,6 +115,7 @@ Everything else waits as a card, with a badge count. Each automatic move shows a
 |---|---|---|
 | A recent Mac or a PC with 16 GB+ RAM | `make llm` | defaults |
 | 8 GB RAM or no GPU | `make llm-eco` | `[llm]` `eco = true` |
+| Images sorted by what they show | `make vision` | `[models]` `vlm = "moondream"` |
 | No LLM at all (fastest, fully offline) | — | `[llm]` `provider = "none"` |
 | LLM without Ollama (in-process) | `cd backend && uv sync --extra llm-inprocess` | `[llm]` `provider = "llamacpp"` |
 | Ollama on another port or machine | — | `[models]` `ollama_url = "http://host:11434"` |
@@ -182,6 +193,7 @@ Nothing is sent anywhere: models run locally, and the app makes no network calls
 | Phone can't connect | Same Wi-Fi, not a guest network; started with `make lan`; Windows firewall allowed on Private networks. |
 | Pairing code expired | Codes last 5 minutes. Click **Pair phone** again, or run `make pair`. |
 | Cards have no reasons | Ollama isn't running or the model isn't pulled: `ollama serve`, then `make llm`. |
+| Images land in the wrong folder, or all look alike | The vision model isn't pulled: `make vision`, then start a new session. `make doctor` tells you. |
 | Slow on an older machine | `make llm-eco` and set `eco = true`, or turn the LLM off. |
 | "File in use, skipped" | Another app has it open. Close it; the card comes back. |
 | A move was wrong | Undo (Z). In watch mode: **Watched folders → Activity → Undo**. |
